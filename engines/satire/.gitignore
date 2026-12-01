@@ -1,0 +1,16 @@
+# synthesized effects: rebuilt by sfx.py on first use
+sfx/
+__pycache__/
+# per-project build output (a project's plan.py, scenes.js, shorts.py and thumbs are source; the rest is generated)
+examples/*/beats.json
+examples/*/captions.srt
+examples/*/vo/
+examples/*/takes/
+examples/*/out/
+examples/*/film/*
+!examples/*/film/assets/
+examples/*/film/assets/*
+!examples/*/film/assets/js/
+examples/*/film/assets/js/*
+!examples/*/film/assets/js/scenes.js
+examples/*/film-v-*/

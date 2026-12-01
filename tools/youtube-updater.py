@@ -29,6 +29,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ytchannels  # noqa: E402
 
+NEEDS = "Needs: the Google API Python packages in requirements.txt, channels.json with this channel's ID,\nand the channel's OAuth token (python3 tools/youtube-uploader.py --setup --channel <slug>); all required."
+
 CHANNELS = ytchannels.channels()
 YOUTUBE_API_SERVICE_NAME = "youtube"
 YOUTUBE_API_VERSION = "v3"
@@ -243,7 +245,7 @@ def update_channel_description(youtube, description: str) -> dict:
 
 def main():
     parser = argparse.ArgumentParser(
-        description="YouTube metadata updater (channel-ID gated)",
+        description=NEEDS + "\n\nYouTube metadata updater (channel-ID gated).", formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     parser.add_argument(
         "--channel", choices=sorted(CHANNELS) or None,

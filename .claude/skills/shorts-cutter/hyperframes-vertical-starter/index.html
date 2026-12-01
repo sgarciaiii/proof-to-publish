@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <!--
+      Vertical Short starter: HyperFrames, 1080x1920 (9:16).
+      A real, renderable vertical motion graphic, NOT a cropped 16:9.
+      Copy this folder, edit the copy (the two colours below, kicker, headline,
+      sub, ghost, data-duration), then:
+        npx hyperframes check
+        npx hyperframes render --quality high --output short.mp4
+      Pass the MP4 through `tools/shorts-cutter.py --mode passthrough` if it needs burned captions.
+      Size comes from data-width/data-height on #root; never letterbox.
+      No handle element on purpose: the bottom 20% of a Short sits under YouTube's own
+      overlay, which already prints the channel handle.
+    -->
+    <style>
+      :root {
+        --accent: #9d86ff;   /* the channel's accent: set from profiles/<slug>.md */
+        --base: #0b0a14;     /* the channel's base */
+        --text: #ede9f8;
+        --muted: #b9b1d6;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1080px; height: 1920px; overflow: hidden;
+        background: var(--base);
+        font-family: "Helvetica Neue", Arial, system-ui, sans-serif;
+      }
+      #root {
+        position: relative; width: 1080px; height: 1920px; overflow: hidden;
+        background: var(--base); color: var(--text);
+      }
+      .glow-a {
+        position: absolute; left: -240px; top: 120px;
+        width: 820px; height: 820px; border-radius: 50%;
+        background: radial-gradient(circle, color-mix(in srgb, var(--accent) 24%, transparent) 0%, transparent 70%);
+      }
+      .glow-b {
+        position: absolute; right: -220px; bottom: -260px;
+        width: 760px; height: 760px; border-radius: 50%;
+        background: radial-gradient(circle, color-mix(in srgb, var(--accent) 16%, transparent) 0%, transparent 70%);
+      }
+      .ghost {
+        position: absolute; right: 30px; top: 40px;
+        font-weight: 900; font-size: 520px; line-height: 0.9;
+        color: var(--accent); opacity: 0.06; letter-spacing: -0.04em;
+      }
+      /* Must-read type stays between y 270 and y 1536 and off the right 130 px (Shorts UI zones). */
+      .stack { position: absolute; left: 80px; right: 130px; top: 640px; }
+      .kicker {
+        font-family: Menlo, "Courier New", monospace;
+        font-size: 34px; color: var(--accent); letter-spacing: 0.22em; text-transform: uppercase;
+      }
+      .rule { width: 380px; height: 4px; background: color-mix(in srgb, var(--accent) 45%, transparent); margin: 30px 0 44px 0; transform-origin: left center; }
+      .h1 { font-weight: 900; font-size: 118px; line-height: 1.02; letter-spacing: -0.01em; }
+      .h1.accent { color: var(--accent); }
+      .sub { margin-top: 44px; font-size: 46px; font-weight: 500; color: var(--muted); line-height: 1.25; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-width="1080" data-height="1920" data-start="0" data-duration="5">
+      <div class="glow-a" id="glow-a" data-layout-allow-overflow></div>
+      <div class="glow-b" id="glow-b" data-layout-allow-overflow></div>
+      <div class="ghost" id="ghost" data-layout-allow-overflow>03</div>
+
+      <div class="stack">
+        <div class="kicker" id="kicker">Kicker</div>
+        <div class="rule" id="rule"></div>
+        <div class="h1" id="h1-a">THE HOOK</div>
+        <div class="h1 accent" id="h1-b">GOES HERE.</div>
+        <div class="sub" id="sub">One sharp idea, proven in 30 seconds. The full build is in the long-form.</div>
+      </div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#kicker", { opacity: 0, y: -26 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 0.2);
+      tl.fromTo("#rule", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power3.inOut" }, 0.5);
+      tl.fromTo("#h1-a", { opacity: 0, x: -70 }, { opacity: 1, x: 0, duration: 0.7, ease: "power3.out" }, 0.8);
+      tl.fromTo("#h1-b", { opacity: 0, x: -70 }, { opacity: 1, x: 0, duration: 0.7, ease: "power3.out" }, 1.05);
+      tl.fromTo("#sub", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 1.6);
+      tl.fromTo("#ghost", { opacity: 0, x: 60 }, { opacity: 0.06, x: 0, duration: 1.2, ease: "power2.out" }, 0.4);
+      tl.fromTo("#glow-a", { scale: 1 }, { scale: 1.12, duration: 3, repeat: 1, yoyo: true, ease: "sine.inOut" }, 0);
+      tl.fromTo("#glow-b", { scale: 1.08 }, { scale: 0.96, duration: 3.4, repeat: 1, yoyo: true, ease: "sine.inOut" }, 0);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

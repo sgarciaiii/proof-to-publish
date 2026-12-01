@@ -23,10 +23,17 @@ import datetime as dt
 import sys
 from pathlib import Path
 
-from googleapiclient.discovery import build
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ytchannels  # noqa: E402
+
+
+def build(*args, **kwargs):
+    """googleapiclient's build(), imported on first use so --help works before setup."""
+    from googleapiclient.discovery import build as _build
+    return _build(*args, **kwargs)
+
+NEEDS = "Needs: the Google API Python packages in requirements.txt, channels.json with this channel's ID,\nand the channel's OAuth token (python3 tools/youtube-uploader.py --setup --channel <slug>); all required."
 
 CHANNELS = ytchannels.channels()
 
@@ -90,7 +97,7 @@ def canonical_line(label: str, rows, total: int, top: int = 6) -> str:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Per-channel YouTube traffic-source mix")
+    ap = argparse.ArgumentParser(description=NEEDS + "\n\nPer-channel YouTube traffic-source mix.", formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--channel", choices=sorted(CHANNELS) or None,
                     help="One channel; omit for all of them.")
     ap.add_argument("--days", type=int, default=28,

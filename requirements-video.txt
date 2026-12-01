@@ -1,0 +1,9 @@
+# The making side: engines and production tools.
+numpy
+scipy
+soundfile
+Pillow
+faster-whisper
+# Optional:
+#   torch torchaudio      -> tools/word-align.py (forced alignment)
+#   torch transformers    -> MusicGen beds (weights are CC-BY-NC 4.0)

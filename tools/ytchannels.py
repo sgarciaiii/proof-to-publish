@@ -200,3 +200,9 @@ def run(main) -> None:
                   file=sys.stderr)
         sys.exit(2)
     sys.exit(rc if isinstance(rc, int) else 0)
+
+
+if __name__ == "__main__":
+    print("Needs: the standard library to read channels.json; the google-auth package (requirements.txt)\n"
+          "to load a token (creds_from).\n\n"
+          "ytchannels.py is a library, not a command: the shared channel config and channel-ID check every YouTube script imports.")

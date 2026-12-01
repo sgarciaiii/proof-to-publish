@@ -20,10 +20,17 @@ import sys
 import time
 from pathlib import Path
 
-from googleapiclient.discovery import build
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ytchannels  # noqa: E402
+
+
+def build(*args, **kwargs):
+    """googleapiclient's build(), imported on first use so --help works before setup."""
+    from googleapiclient.discovery import build as _build
+    return _build(*args, **kwargs)
+
+NEEDS = "Needs: the Google API Python packages in requirements.txt, channels.json with this channel's ID,\nand the channel's OAuth token (python3 tools/youtube-uploader.py --setup --channel <slug>); all required."
 
 CHANNELS = ytchannels.channels()
 
@@ -39,7 +46,7 @@ def playlist_has_video(youtube, playlist_id, video_id):
 
 
 def main():
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap = argparse.ArgumentParser(description=NEEDS + "\n" + __doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--channel", choices=sorted(CHANNELS) or None, help="channel slug (default: your \"default\")")
     ap.add_argument("video_id")
     ap.add_argument("playlist_id", nargs="?", default=None)

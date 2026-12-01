@@ -1,0 +1,23 @@
+{
+  "_about": "A skin names colour ROLES; a scene asks for a role and never a hex. Copy this file to skins/<your-slug>.json, change the values, and set \"channel\": \"<your-slug>\" in film.json. Keys starting with _ are notes and are ignored.",
+  "_board": "The board's colour. Light boards take the dark hand, dark boards the light hand.",
+  "board": "#FAFAF7",
+  "_ink": "The default pen colour for drawings, labels and plain marks. Logo plates are drawn in it too, so it must contrast with the board.",
+  "ink": "#16161A",
+  "_problem": "The role a scene uses for what is wrong or costly. Keep it clearly different from solution.",
+  "problem": "#E5484D",
+  "_solution": "The role for the fix or the payoff.",
+  "solution": "#3E63DD",
+  "_highlight": "An accent for arrows, rings and the one thing to look at. Use it sparingly.",
+  "highlight": "#F5A524",
+  "_font": "Must be Inter: labels are traced from the bundled fonts/Inter-Bold.ttf and no other font ships.",
+  "font": "Inter",
+  "_hand": "dark (a dark marker, for a light board) or light (a white marker, for a dark board).",
+  "hand": "dark",
+  "_music_db": "Loudness of the optional music bed in LUFS before ducking; full films only.",
+  "music_db": -24,
+  "_circuit_traces": "true draws faint circuit-board traces behind a dark board; false for a plain board.",
+  "circuit_traces": false,
+  "_max_groups": "null for no limit, or the most visual groups allowed in frame at once (the checks enforce it).",
+  "max_groups": null
+}

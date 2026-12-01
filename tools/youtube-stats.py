@@ -19,10 +19,17 @@ import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from googleapiclient.discovery import build
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ytchannels  # noqa: E402
+
+
+def build(*args, **kwargs):
+    """googleapiclient's build(), imported on first use so --help works before setup."""
+    from googleapiclient.discovery import build as _build
+    return _build(*args, **kwargs)
+
+NEEDS = "Needs: the Google API Python packages in requirements.txt, channels.json with this channel's ID,\nand the channel's OAuth token (python3 tools/youtube-uploader.py --setup --channel <slug>); all required."
 
 SUBS_GOAL = 1000
 # Partner Program watch-hour bar: 4,000 in 12 months, rising to 8,000 for channels
@@ -39,7 +46,7 @@ def _iso_seconds(d: str) -> int:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Per-channel YouTube stats -> JSON snapshot")
+    ap = argparse.ArgumentParser(description=NEEDS + "\n\nPer-channel YouTube stats -> JSON snapshot.", formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--channel", choices=sorted(ytchannels.channels()) or None,
                     help="channel slug (default: your \"default\")")
     ap.add_argument("--out", type=Path, help="output file (default: out/<slug>-stats.json)")

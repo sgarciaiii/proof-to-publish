@@ -1,0 +1,69 @@
+<!-- size: 1280x720 -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Long-form thumbnail, text</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  /* LONG-FORM THUMBNAIL, TEXT LAYOUT, 1280 x 720. For comparison / no-photo concepts.
+     Vars: HEADLINE (raw HTML), SUBLINE, GHOST, WORDMARK, LOGO (via --logo),
+           ACCENT, ACCENT_2, BASE, MUTED, TEXT (headline/chip/wordmark colour;
+           thumbnail.py picks dark or white from BASE when unset). Wrap impact words in <span class="hl">...</span>.
+     Keep the bottom-right corner clear: YouTube prints the duration there. */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --base: {{BASE|#101014}}; --accent: {{ACCENT|#FFC83D}}; --accent-2: {{ACCENT_2|#FFE08A}};
+    --text: {{TEXT|#ffffff}}; --muted: {{MUTED|#B8B8C4}};
+    --ghost: {{GHOST_COLOR|#ffffff}}; --shadow: {{TEXT_SHADOW|0 4px 24px rgba(0,0,0,0.6)}};
+  }
+  html, body { background: #000; }
+  .frame {
+    position: relative; width: 1280px; height: 720px; overflow: hidden;
+    font-family: 'Inter', sans-serif;
+    background: radial-gradient(110% 90% at 22% 35%, rgba(255,255,255,0.08) 0%, var(--base) 60%), var(--base);
+    display: flex; flex-direction: column; justify-content: center; padding: 0 90px;
+  }
+  .ghost {
+    position: absolute; z-index: 0; bottom: -50px; right: -10px;
+    font-weight: 900; font-size: 230px; line-height: 0.8; letter-spacing: -8px;
+    color: var(--ghost); opacity: 0.05; text-transform: uppercase; white-space: nowrap; pointer-events: none;
+  }
+  .chip {
+    position: absolute; z-index: 3; top: 40px; left: 90px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .chip img { display: {{LOGO_DISPLAY|none}}; width: 56px; height: auto; }
+  .chip .txt { font-weight: 800; font-size: 22px; letter-spacing: 4px; color: var(--text); text-transform: uppercase; }
+  .headline {
+    position: relative; z-index: 2;
+    font-weight: 900; font-size: 110px; line-height: 0.94; letter-spacing: -3px;
+    color: var(--text); text-transform: uppercase; text-shadow: var(--shadow); max-width: 1000px;
+  }
+  .headline .hl { color: var(--accent); }
+  .subline {
+    position: relative; z-index: 2;
+    margin-top: 26px; font-weight: 700; font-size: 38px; letter-spacing: 0.5px; color: var(--muted);
+  }
+  .accent {
+    position: relative; z-index: 2;
+    width: 150px; height: 10px; border-radius: 6px; margin-top: 28px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  }
+</style>
+</head>
+<body>
+  <div class="frame">
+    <div class="ghost">{{GHOST}}</div>
+    <div class="chip">
+      <img src="{{LOGO}}" alt="">
+      <div class="txt">{{WORDMARK}}</div>
+    </div>
+    <div class="headline">{{HEADLINE|I BUILT IT. <span class="hl">IT BROKE.</span>}}</div>
+    <div class="subline">{{SUBLINE}}</div>
+    <div class="accent"></div>
+  </div>
+</body>
+</html>

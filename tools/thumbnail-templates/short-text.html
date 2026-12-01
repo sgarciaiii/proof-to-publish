@@ -1,0 +1,80 @@
+<!-- size: 1080x1920 -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Shorts thumbnail, text</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  /* SHORTS THUMBNAIL, 1080 x 1920. Starter layout: replace the look per video.
+     Vars: HEADLINE (raw HTML), GHOST, TAGLINE, HANDLE, WORDMARK, LOGO (via --logo),
+           ACCENT, ACCENT_2, BASE, MUTED, TEXT (headline/chip/wordmark colour;
+           thumbnail.py picks dark or white from BASE when unset).
+     Wrap impact words in <span class="hl">...</span>.
+     Keep must-read text out of the Shorts UI zones: top 14%, bottom 20%, right 12%. */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --base: {{BASE|#101014}}; --accent: {{ACCENT|#FFC83D}}; --accent-2: {{ACCENT_2|#FFE08A}};
+    --text: {{TEXT|#ffffff}}; --muted: {{MUTED|#B8B8C4}};
+    --ghost: {{GHOST_COLOR|#ffffff}}; --shadow: {{TEXT_SHADOW|0 4px 24px rgba(0,0,0,0.6)}};
+  }
+  html, body { background: #000; }
+  .frame {
+    position: relative; width: 1080px; height: 1920px;
+    background: radial-gradient(120% 80% at 50% 12%, rgba(255,255,255,0.08) 0%, var(--base) 55%), var(--base);
+    overflow: hidden; font-family: 'Inter', sans-serif;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .ghost {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%) rotate(-8deg);
+    font-weight: 900; font-size: 360px; letter-spacing: -8px; line-height: 0.82;
+    color: var(--ghost); opacity: 0.045; white-space: nowrap; text-align: center;
+    pointer-events: none; z-index: 0;
+  }
+  .brand {
+    position: relative; z-index: 3;
+    display: flex; flex-direction: column; align-items: center; margin-top: 300px;
+  }
+  .brand img { display: {{LOGO_DISPLAY|none}}; width: 240px; height: auto; }
+  .brand .wordmark {
+    margin-top: 30px; font-weight: 800; font-size: 42px; letter-spacing: 7px;
+    color: var(--text); text-transform: uppercase;
+  }
+  .headline {
+    position: relative; z-index: 2; flex: 1;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center; width: 100%; padding: 0 140px 0 60px;
+    font-weight: 900; font-size: 190px; line-height: 0.92; letter-spacing: -4px;
+    color: var(--text); text-transform: uppercase; text-shadow: var(--shadow);
+  }
+  .headline .hl { color: var(--accent); }
+  .accent {
+    position: relative; z-index: 2; width: 200px; height: 12px; border-radius: 8px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    margin: 44px 0 0;
+  }
+  .footer {
+    position: relative; z-index: 3; margin-bottom: 420px; margin-top: 40px; text-align: center;
+  }
+  .footer .tag { font-weight: 700; font-size: 40px; letter-spacing: 1px; color: var(--muted); }
+  .footer .handle { margin-top: 16px; font-weight: 800; font-size: 34px; letter-spacing: 2px; color: var(--accent); }
+</style>
+</head>
+<body>
+  <div class="frame">
+    <div class="ghost">{{GHOST}}</div>
+    <div class="brand">
+      <img src="{{LOGO}}" alt="">
+      <div class="wordmark">{{WORDMARK}}</div>
+    </div>
+    <div class="headline">{{HEADLINE|ONE <span class="hl">CLEAR</span> PROMISE}}<div class="accent"></div></div>
+    <div class="footer">
+      <div class="tag">{{TAGLINE}}</div>
+      <div class="handle">{{HANDLE}}</div>
+    </div>
+  </div>
+</body>
+</html>

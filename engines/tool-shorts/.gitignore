@@ -1,0 +1,6 @@
+__pycache__/
+examples/*/beats.json
+examples/*/captions.srt
+examples/*/vo/
+examples/*/out/
+examples/*/film/

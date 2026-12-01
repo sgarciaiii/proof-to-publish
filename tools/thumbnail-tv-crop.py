@@ -2,6 +2,8 @@
 """
 Thumbnail TV Crop — the 50% test, made mechanical
 ==================================================
+Needs: the Python package Pillow (required; in requirements.txt and requirements-video.txt).
+
 The YouTube TV interface shows only the TOP PORTION of a recommended video's
 thumbnail on the home and suggested rows. The viewer must press DOWN on the
 remote to reveal the full tile + title. So anything load-bearing in the bottom
@@ -32,7 +34,6 @@ import argparse
 import sys
 from pathlib import Path
 
-from PIL import Image, ImageDraw
 
 # Browse-tile widths the review skill already reasons about.
 TILE_W_16_9 = 120   # 120x68 mobile browse tile
@@ -49,6 +50,8 @@ def _label(draw, xy, text):
 
 
 def build_sheet(src: Path, out: Path, fraction: float) -> dict:
+    from PIL import Image, ImageDraw  # deferred: --help works without Pillow
+
     img = Image.open(src).convert("RGB")
     w, h = img.size
     ratio = w / h
@@ -101,7 +104,7 @@ def build_sheet(src: Path, out: Path, fraction: float) -> dict:
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Render the TV 50% test as a viewable contact sheet.")
+    ap = argparse.ArgumentParser(description='Needs: the Python package Pillow (required; in requirements.txt and requirements-video.txt).\n\nRender the TV 50%% test as a viewable contact sheet.', formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("image", type=Path, help="thumbnail image (PNG/JPG)")
     ap.add_argument("--out", type=Path, default=None, help="output sheet path")
     ap.add_argument("--fraction", type=float, default=0.5,

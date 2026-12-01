@@ -49,6 +49,8 @@ MAX_RETRIES = 5
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ytchannels  # noqa: E402
 
+NEEDS = "Needs: the Google API Python packages in requirements.txt, channels.json with this channel's ID,\nand the channel's OAuth token (python3 tools/youtube-uploader.py --setup --channel <slug>); all required."
+
 # Module-level config, set by configure_channel() in main()
 CREDS_DIR = None
 CLIENT_SECRETS_PATH = None
@@ -608,7 +610,9 @@ def check_video_status(youtube, video_id: str) -> dict:
 
 def main():
     parser = argparse.ArgumentParser(
-        description="YouTube Uploader — Upload videos via YouTube Data API v3",
+        description=NEEDS + "\n\nYouTube Uploader: upload and manage videos via YouTube Data API v3.\n"
+                            "--setup needs client_secrets.json in ~/.config/<slug>-youtube/ (README, Setup step 3).",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     parser.add_argument(
         "--channel", choices=sorted(ytchannels.channels()) or None,

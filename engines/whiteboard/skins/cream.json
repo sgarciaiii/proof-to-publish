@@ -1,0 +1,12 @@
+{
+  "board": "#F7F3ED",
+  "ink": "#111111",
+  "problem": "#FF4D6D",
+  "solution": "#6B2BD9",
+  "highlight": "#00E5FF",
+  "font": "Inter",
+  "hand": "dark",
+  "music_db": -24,
+  "circuit_traces": false,
+  "max_groups": null
+}

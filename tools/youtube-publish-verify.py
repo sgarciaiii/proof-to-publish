@@ -26,10 +26,17 @@ import argparse
 import sys
 from pathlib import Path
 
-from googleapiclient.discovery import build
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ytchannels  # noqa: E402
+
+
+def build(*args, **kwargs):
+    """googleapiclient's build(), imported on first use so --help works before setup."""
+    from googleapiclient.discovery import build as _build
+    return _build(*args, **kwargs)
+
+NEEDS = "Needs: the Google API Python packages in requirements.txt, channels.json with this channel's ID,\nand the channel's OAuth token (python3 tools/youtube-uploader.py --setup --channel <slug>); all required."
 
 CHANNELS = ytchannels.channels()
 
@@ -110,7 +117,7 @@ def verify(youtube, video_id, pl_ids, cfg):
 
 def main():
     ap = argparse.ArgumentParser(
-        description="Authoritative published-state check (all channels).",
+        description=NEEDS + "\n\nAuthoritative published-state check (all channels).", formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     ap.add_argument("--channel", choices=sorted(CHANNELS) or None, help="channel slug from channels.json (default: your \"default\")")
     ap.add_argument("video_ids", nargs="+", metavar="video_id")

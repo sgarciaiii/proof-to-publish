@@ -1,0 +1,4 @@
+{
+  "dark": {"file": "dark.png", "tip": [19, 86], "scale": 0.48},
+  "light": {"file": "light.png", "tip": [19, 18], "scale": 0.46}
+}

@@ -40,11 +40,17 @@ import re
 import sys
 from pathlib import Path
 
-from googleapiclient.discovery import build
-from googleapiclient.errors import HttpError
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ytchannels  # noqa: E402
+
+
+def build(*args, **kwargs):
+    """googleapiclient's build(), imported on first use so --help works before setup."""
+    from googleapiclient.discovery import build as _build
+    return _build(*args, **kwargs)
+
+NEEDS = "Needs: the Google API Python packages in requirements.txt, channels.json with this channel's ID,\nand the channel's OAuth token (python3 tools/youtube-uploader.py --setup --channel <slug>); all required."
 
 CHANNELS = ytchannels.channels()
 BY_ID = {cfg["channel_id"]: slug for slug, cfg in CHANNELS.items()}
@@ -227,6 +233,7 @@ def report(video: str, a) -> dict:
     if a.srt:
         cues, cue_src = parse_srt(a.srt.read_text()), f"local SRT {a.srt}"
     else:
+        from googleapiclient.errors import HttpError  # deferred: --help works before setup
         try:
             cues, cue_src = fetch_captions(yt, video)
         except HttpError as e:
@@ -284,7 +291,7 @@ def report(video: str, a) -> dict:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Retention curve -> the lines viewers left on")
+    ap = argparse.ArgumentParser(description=NEEDS + "\n\nRetention curve -> the lines viewers left on.", formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("video", nargs="?",
                     help="YouTube video ID. Omit it = newest long-form per channel (the normal pull).")
     ap.add_argument("--latest", action="store_true",

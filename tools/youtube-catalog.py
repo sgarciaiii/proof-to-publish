@@ -8,7 +8,7 @@ never treat a stored title as current.
 
 Usage:
   python3 tools/youtube-catalog.py                       # full map, every channel
-  python3 tools/youtube-catalog.py "home server"         # title search -> ID
+  python3 tools/youtube-catalog.py "title words"         # title search -> ID
   python3 tools/youtube-catalog.py <video_id>            # ID -> title
   python3 tools/youtube-catalog.py --channel <slug>      # one channel only
   python3 tools/youtube-catalog.py --refresh             # ignore the 6h cache
@@ -238,7 +238,7 @@ def show(rows, header=None):
 
 
 def main():
-    p = argparse.ArgumentParser(add_help=True)
+    p = argparse.ArgumentParser(description="Needs: channels.json (required). Default mode: yt-dlp (requirements.txt), no login.\n--status: the Google API packages in requirements.txt and the channel's OAuth token\n(python3 tools/youtube-uploader.py --setup --channel <slug>).\n\nResolve YouTube titles <-> video IDs for your channels; --status lists every upload's privacy.", formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("query", nargs="?", help="title fragment or 11-char video ID")
     p.add_argument("--channel", help="channel slug from channels.json: " + " | ".join(CHANNELS))
     p.add_argument("--refresh", action="store_true", help="ignore cache")
