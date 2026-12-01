@@ -1,0 +1,7 @@
+channels.json
+out/
+__pycache__/
+*.pyc
+.DS_Store
+profiles/*
+!profiles/example.md

@@ -1,0 +1,12 @@
+{
+  "default": "mychannel",
+  "channels": {
+    "mychannel": {
+      "name": "My Channel",
+      "handle": "@mychannel",
+      "channel_id": "UC_REPLACE_WITH_YOUR_CHANNEL_ID",
+      "default_playlist_id": "",
+      "default_playlist_name": ""
+    }
+  }
+}
