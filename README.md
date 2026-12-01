@@ -2,6 +2,10 @@
 
 **YouTube publishing and analytics skills for Claude Code.**
 
+https://github.com/user-attachments/assets/97b712fd-5c83-4fb5-b52f-7344121c1d46
+
+*The 45-second demo: the four channels these tools came from, the channel check refusing a wrong account, and a publish proven by reading it back.*
+
 Scripts and Claude Code skills that publish and measure YouTube videos through the official APIs, for one channel or several, with a check before every action that the account it is about to touch is the channel you meant.
 
 Built by Jimmy Garcia III. MIT licensed. Not affiliated with or endorsed by YouTube or Google.
