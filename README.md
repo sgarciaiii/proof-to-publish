@@ -2,9 +2,9 @@
 
 **YouTube production, publishing and analytics skills for Claude Code.**
 
-https://github.com/user-attachments/assets/97b712fd-5c83-4fb5-b52f-7344121c1d46
+https://github.com/user-attachments/assets/29d3f6b0-499b-4206-a876-9cff16c2528d
 
-*The 45-second demo: the four channels these tools came from, the channel check refusing a wrong account, and a publish proven by reading it back.*
+*The 56-second demo: the four channels these tools came from, a narrated film built and checked by the satire engine, the channel check refusing a wrong account, a publish proven by reading it back, and all 15 skills.*
 
 Scripts, Claude Code skills and three video build engines that make, publish and measure YouTube videos, for one channel or several, with a check before every action that the account it is about to touch is the channel you meant.
 
