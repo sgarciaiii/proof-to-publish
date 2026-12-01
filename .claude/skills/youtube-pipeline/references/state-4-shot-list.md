@@ -1,5 +1,18 @@
 # STATE 4: Shot list
 
+<!-- contents: generated from this file's headings; regenerate after adding one -->
+**Contents**
+
+- 1. Direction pass first
+- 2. Row types (the first thing in the Image Prompt cell)
+- 3. Still prompts: five dimensions
+  - Recurring character consistency
+- 4. The output: two blocks
+- 5. STATE 4d: tool decision rules
+  - The block format (parsed by `tools/prebuilt-check.py`)
+- 6. If this step ever gets a preview
+<!-- /toc -->
+
 Read in full when STATE 4 fires. Assembly maps 1:1 onto the table this produces, so build it exactly as below.
 
 ## 1. Direction pass first

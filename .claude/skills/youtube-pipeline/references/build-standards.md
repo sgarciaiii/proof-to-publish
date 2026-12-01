@@ -1,5 +1,23 @@
 # Build standards: direction layer, composition rules, traps
 
+<!-- contents: generated from this file's headings; regenerate after adding one -->
+**Contents**
+
+- 1. Direction layer: direct each beat before building
+- 2. Composition standards (pre-render quality gate)
+  - Pre-built first, then author
+  - Fonts (the most common bug)
+  - Background
+  - Animation: every element choreographed in
+  - Call-to-action elements
+  - Scale
+  - Timing: word-level sync
+  - Footage presence: FULL / SIDE / OUT
+  - Scene checklist (not done until every box checks)
+  - Post-render gate (on the encoded MP4, every render)
+- 3. HyperFrames traps (each one rendered wrong while checks passed)
+<!-- /toc -->
+
 §1 is read at STATE 4 (direction pass). §2 is read at STATE 5 before any composition is authored. §3 holds HyperFrames traps that each broke a real render while every check passed. Channel-specific colours, fonts and layout come from the profile (**Brand tokens**, **Layout grammar**), never from this file.
 
 **The adaptation:** the real footage (the face, the screen recording, the hardware) is the A-roll. Everything here decorates or punctuates it; nothing replaces it.
